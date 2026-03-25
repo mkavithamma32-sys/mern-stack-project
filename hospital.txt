@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Book Appointment</title>
+<style>
+body{
+  font-family:Arial;
+  background:linear-gradient(to right,#6a00ff,#00aaff);
+  margin:0;
+}
+.container{
+  width:500px;
+  margin:60px auto;
+  background:white;
+  padding:30px;
+  border-radius:20px;
+}
+input, select, textarea{
+  width:100%;
+  padding:10px;
+  margin-bottom:15px;
+}
+button{
+  padding:12px;
+  background:#6a00ff;
+  color:white;
+  border:none;
+  border-radius:20px;
+  cursor:pointer;
+}
+.success{
+  color:green;
+  text-align:center;
+  margin-top:15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h2>Book Appointment</h2>
+
+<form id="bookingForm">
+
+<input type="text" id="name" placeholder="Enter Name" required>
+<input type="text" id="phone" placeholder="Enter Phone" required>
+
+<!-- 🔥 Doctor Select Added -->
+<select id="doctor" required>
+<option value="">Select Doctor</option>
+<option value="Dr Arjun">Dr Arjun</option>
+<option value="Dr Deepu">Dr Deepu</option>
+<option value="Dr Pramilla">Dr Pramilla</option>
+</select>
+
+<input type="date" id="date" required>
+<input type="time" id="time" required>
+
+<textarea id="problem" placeholder="Describe Problem" required></textarea>
+
+<button type="submit">Book Appointment</button>
+
+</form>
+
+<p id="message" class="success"></p>
+
+</div>
+
+<script>
+
+document.getElementById("bookingForm").addEventListener("submit", async function(e){
+e.preventDefault();
+
+const data = {
+  doctor: document.getElementById("doctor").value,
+  patient: document.getElementById("name").value,
+  phone: document.getElementById("phone").value,
+  date: document.getElementById("date").value,
+  time: document.getElementById("time").value,
+  problem: document.getElementById("problem").value
+};
+
+try {
+
+const res = await fetch("http://localhost:3000/api/appointments", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify(data)
+});
+
+const result = await res.json();
+
+if(res.ok){
+  document.getElementById("message").innerText =
+  "Appointment Booked Successfully ✅";
+}
+else{
+  document.getElementById("message").innerText =
+  result.error || "Server Error ❌";
+}
+
+} catch(error){
+  document.getElementById("message").innerText =
+  "Connection Error ❌";
+}
+
+});
+</script>
+
+</body>
+</html>

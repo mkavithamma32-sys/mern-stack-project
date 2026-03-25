@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>New Life Hospital</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+/* Background image */
+body{
+height:100vh;
+background:
+linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)),
+url("https://images.unsplash.com/photo-1586773860418-d37222d8fce3");
+background-size:cover;
+background-position:center;
+background-repeat:no-repeat;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+/* Reduced container size */
+.container{
+width:900px;
+height:600px;
+display:flex;
+}
+
+.left{
+width:40%;
+color:white;
+padding:50px 40px;
+}
+
+.left h1{
+font-size:38px;
+line-height:48px;
+}
+
+.right{
+width:60%;
+background:#f2f2f2;
+border-radius:40px;
+padding:40px;
+position:relative;
+overflow:auto;
+}
+
+.tabs{
+position:absolute;
+top:20px;
+right:30px;
+}
+
+.tabs button{
+border:none;
+padding:10px 20px;
+border-radius:25px;
+margin-left:8px;
+cursor:pointer;
+background:#e0e0e0;
+}
+
+.tabs button.active{
+background:#6a11cb;
+color:white;
+}
+
+h2{
+text-align:center;
+margin-top:40px;
+margin-bottom:20px;
+}
+
+input,select{
+width:100%;
+padding:10px;
+border-radius:15px;
+border:1px solid #ccc;
+margin-bottom:12px;
+}
+
+/* Buttons */
+.btn{
+padding:10px 25px;
+border:none;
+border-radius:30px;
+background:linear-gradient(90deg,#6a11cb,#7b2ff7);
+color:white;
+cursor:pointer;
+}
+
+.backBtn{
+background:#ccc;
+color:#333;
+margin-right:10px;
+}
+
+.role{
+display:none;
+}
+
+.show{
+display:block;
+}
+
+/* Smaller centered table */
+table{
+width:70%;
+margin:auto;
+border-collapse:collapse;
+margin-top:15px;
+background:white;
+}
+
+/* Smaller cells */
+th,td{
+border:1px solid #ccc;
+padding:6px;
+text-align:center;
+font-size:14px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="left">
+<h1>Welcome to<br>New Life Hospital</h1>
+</div>
+
+<div class="right">
+
+<div class="tabs">
+<button class="active" onclick="switchTab('patient',this)">Patient</button>
+<button onclick="switchTab('doctor',this)">Doctor</button>
+<button onclick="switchTab('admin',this)">Admin</button>
+</div>
+
+<h2 id="title">Patient Portal</h2>
+
+<!-- ================= PATIENT ================= -->
+
+<div id="patient" class="role show">
+
+<div id="stepRegister">
+
+<h3>Register</h3>
+
+<input id="regName" placeholder="Name">
+<input id="regEmail" placeholder="Email">
+<input id="regPass" type="password" placeholder="Password">
+
+<button class="btn" onclick="register()">Register</button>
+
+</div>
+
+
+<div id="stepLogin" style="display:none;margin-top:20px;">
+
+<h3>Login</h3>
+
+<input id="loginEmail" placeholder="Email">
+<input id="loginPass" type="password" placeholder="Password">
+
+<div style="margin-top:10px;">
+<button class="backBtn btn" onclick="goBack('stepLogin')">Back</button>
+<button class="btn" onclick="login()">Login</button>
+</div>
+
+</div>
+
+
+<div id="stepBook" style="display:none;margin-top:20px;">
+
+<h3>Book Appointment</h3>
+
+<select id="doctorSelect">
+<option>Dr. Arjun</option>
+<option>Dr. Deepthi</option>
+<option>Dr. Pramilla</option>
+<option>Dr. Pravallika</option>
+<option>Dr. subha</option>
+<option>Dr. Raffi</option>
+<option>Dr. chandu</option>
+<option>Dr. mounika</option>
+<option>Dr. kavitha</option>
+</select>
+
+<input type="date" id="appDate">
+<input type="time" id="appTime">
+
+<div style="margin-top:10px;">
+<button class="backBtn btn" onclick="goBack('stepBook')">Back</button>
+<button class="btn" onclick="book()">Book</button>
+</div>
+
+</div>
+
+
+<div id="stepHistory" style="display:none;margin-top:20px;">
+
+<h3 style="text-align:center">My Appointments</h3>
+
+<table>
+
+<thead>
+<tr>
+<th>Doctor</th>
+<th>Date</th>
+<th>Time</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+</thead>
+
+<tbody id="myAppointments"></tbody>
+
+</table>
+
+<div style="margin-top:10px;">
+<button class="backBtn btn" onclick="goBack('stepHistory')">Back</button>
+</div>
+
+</div>
+
+</div>
+
+
+<!-- ================= DOCTOR ================= -->
+
+<div id="doctor" class="role">
+
+<h3>Doctor Login</h3>
+
+<input id="docName" placeholder="Doctor Name">
+<input id="docPass" type="password" placeholder="Password (1234)">
+
+<button class="btn" onclick="doctorLogin()">Login</button>
+
+<div id="doctorDashboard" style="display:none;margin-top:20px;">
+
+<h3 style="text-align:center">Doctor Appointments</h3>
+
+<table>
+
+<thead>
+<tr>
+<th>Patient</th>
+<th>Date</th>
+<th>Time</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+</thead>
+
+<tbody id="doctorAppointments"></tbody>
+
+</table>
+
+</div>
+
+</div>
+
+
+<!-- ================= ADMIN ================= -->
+
+<div id="admin" class="role">
+
+<h3>Admin Login</h3>
+
+<input id="adminUser" placeholder="Admin ID (admin)">
+<input id="adminPass" type="password" placeholder="Password (admin123)">
+
+<button class="btn" onclick="adminLogin()">Login</button>
+
+<div id="adminDashboard" style="display:none;margin-top:20px;">
+
+<h3 style="text-align:center">All Appointments</h3>
+
+<table>
+
+<thead>
+<tr>
+<th>Patient</th>
+<th>Doctor</th>
+<th>Date</th>
+<th>Time</th>
+<th>Status</th>
+<th>Delete</th>
+</tr>
+</thead>
+
+<tbody id="allAppointments"></tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+</div>
+
+
+<script>
+
+let currentUser=null;
+let currentDoctor=null;
+
+function switchTab(role,btn){
+
+document.querySelectorAll(".role").forEach(r=>r.classList.remove("show"));
+document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
+
+document.getElementById(role).classList.add("show");
+btn.classList.add("active");
+
+document.getElementById("title").innerText =
+role=="patient"?"Patient Portal":
+role=="doctor"?"Doctor Portal":"Admin Portal";
+
+}
+
+/* PATIENT */
+
+function register(){
+
+let users=JSON.parse(localStorage.getItem("users"))||[];
+
+users.push({
+name:regName.value,
+email:regEmail.value,
+password:regPass.value
+});
+
+localStorage.setItem("users",JSON.stringify(users));
+
+alert("Registered Successfully");
+
+stepRegister.style.display="none";
+stepLogin.style.display="block";
+
+}
+
+function login(){
+
+let users=JSON.parse(localStorage.getItem("users"))||[];
+
+let user=users.find(u=>
+u.email==loginEmail.value &&
+u.password==loginPass.value
+);
+
+if(user){
+
+currentUser=user;
+
+stepLogin.style.display="none";
+stepBook.style.display="block";
+
+}
+else alert("Invalid Login");
+
+}
+
+async function book(){
+
+let data = {
+
+patient: currentUser.name,
+doctor: doctorSelect.value,
+date: appDate.value,
+time: appTime.value,
+status:"Booked"
+
+};
+
+let res = await fetch("http://localhost:5000/book",{
+
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify(data)
+
+});
+
+let result = await res.json();
+
+alert(result.message);
+
+stepBook.style.display="none";
+stepHistory.style.display="block";
+
+}
+function loadMyAppointments(){
+
+let apps=JSON.parse(localStorage.getItem("appointments"))||[];
+
+myAppointments.innerHTML="";
+
+apps
+.filter(a=>a.patient==currentUser.name)
+.forEach((a,i)=>{
+
+myAppointments.innerHTML+=`
+<tr>
+<td>${a.doctor}</td>
+<td>${a.date}</td>
+<td>${a.time}</td>
+<td>${a.status}</td>
+<td><button onclick="cancel(${i})">Cancel</button></td>
+</tr>
+`;
+
+});
+
+}
+
+function cancel(i){
+
+let apps=JSON.parse(localStorage.getItem("appointments"))||[];
+
+apps.splice(i,1);
+
+localStorage.setItem("appointments",JSON.stringify(apps));
+
+loadMyAppointments();
+
+}
+
+function goBack(step){
+
+if(step=="stepLogin"){
+stepLogin.style.display="none";
+stepRegister.style.display="block";
+}
+
+else if(step=="stepBook"){
+stepBook.style.display="none";
+stepLogin.style.display="block";
+}
+
+else if(step=="stepHistory"){
+stepHistory.style.display="none";
+stepBook.style.display="block";
+}
+
+}
+
+/* DOCTOR */
+
+function doctorLogin(){
+
+if(docPass.value=="1234"){
+
+currentDoctor=docName.value;
+
+doctorDashboard.style.display="block";
+
+loadDoctor();
+
+}
+else alert("Invalid Login");
+
+}
+
+function loadDoctor(){
+
+let apps=JSON.parse(localStorage.getItem("appointments"))||[];
+
+doctorAppointments.innerHTML="";
+
+apps
+.filter(a=>a.doctor==currentDoctor)
+.forEach((a,i)=>{
+
+doctorAppointments.innerHTML+=`
+<tr>
+<td>${a.patient}</td>
+<td>${a.date}</td>
+<td>${a.time}</td>
+<td>${a.status}</td>
+<td><button onclick="complete(${i})">Complete</button></td>
+</tr>
+`;
+
+});
+
+}
+
+function complete(i){
+
+let apps=JSON.parse(localStorage.getItem("appointments"))||[];
+
+apps[i].status="Completed";
+
+localStorage.setItem("appointments",JSON.stringify(apps));
+
+loadDoctor();
+
+}
+
+/* ADMIN */
+
+function adminLogin(){
+
+if(adminUser.value=="admin" && adminPass.value=="admin123"){
+
+adminDashboard.style.display="block";
+
+loadAdmin();
+
+}
+else alert("Invalid Login");
+
+}
+
+function loadAdmin(){
+
+let apps=JSON.parse(localStorage.getItem("appointments"))||[];
+
+allAppointments.innerHTML="";
+
+apps.forEach((a,i)=>{
+
+allAppointments.innerHTML+=`
+<tr>
+<td>${a.patient}</td>
+<td>${a.doctor}</td>
+<td>${a.date}</td>
+<td>${a.time}</td>
+<td>${a.status}</td>
+<td><button onclick="deleteApp(${i})">Delete</button></td>
+</tr>
+`;
+
+});
+
+}
+
+function deleteApp(i){
+
+let apps=JSON.parse(localStorage.getItem("appointments"))||[];
+
+apps.splice(i,1);
+
+localStorage.setItem("appointments",JSON.stringify(apps));
+
+loadAdmin();
+
+}
+
+</script>
+
+</body>
+</html>
